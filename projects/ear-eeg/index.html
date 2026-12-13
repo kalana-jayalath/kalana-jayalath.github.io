@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ear-EEG Acquisition Platform | Kalana Jayalath</title>
+  <meta name="description" content="An ear-EEG platform built from 3D-printed dry electrodes, custom earpieces and an ADS1299-based acquisition board.">
+  <meta name="author" content="Kalana Jayalath">
+  <meta property="og:title" content="Ear-EEG Acquisition Platform | Kalana Jayalath">
+  <meta property="og:description" content="An ear-EEG platform built from 3D-printed dry electrodes, custom earpieces and an ADS1299-based acquisition board.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main">
+    <div class="inner">
+      <a class="brand" href="../.././">Kalana Jayalath</a>
+      <a class="avatar" href="../.././" aria-label="Home"><img src="../../assets/img/me.jpg" alt="Kalana Jayalath"></a>
+      <ul class="nav-links">
+        <li><a href="../../projects/" class="active">Projects</a></li>
+        <li><a href="../../about/">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-heading">
+    <h1>Ear-EEG Acquisition Platform</h1>
+    <p class="subheading">Based on rapid prototyping &middot; Final-year project, University of Moratuwa</p>
+  </header>
+
+  <main>
+    <div class="container article">
+      <hr>
+      <p class="lead">We built an ear-EEG platform from 3D-printed dry electrodes, custom-printed earpieces and a 6-channel acquisition board, and showed that it records EEG from inside the ear.</p>
+
+      <table class="facts">
+        <tr><th>My role</th><td>Team lead of a four-member team, across design, prototyping, testing and validation</td></tr>
+        <tr><th>Supervisors</th><td>Dr. Anjula De Silva, Dr. Chamira Edussooriya (University of Moratuwa)</td></tr>
+        <tr><th>External collaborators</th><td>Dr. Anusha Withana (University of Sydney), Dr. Simon Lind Kappel (Aarhus University)</td></tr>
+        <tr><th>Industry partner</th><td><a href="https://wickramarachchiopticians.com/">Wickramarachchi Hearing Institute</a> (ear impressions)</td></tr>
+        <tr><th>Tools</th><td>Altium Designer, SolidWorks, MATLAB, ESP32, TI ADS1299, BIOPAC, MakerGear M3 3D printer</td></tr>
+        <tr><th>Slides</th><td><a href="https://drive.google.com/drive/folders/1IWg34v1gw6vghw1JQiHcZ-VncZ3v1c0h?usp=sharing">Mid and final evaluation presentations</a></td></tr>
+      </table>
+
+      <h2>Why ear-EEG?</h2>
+      <p>Scalp EEG gives rich brain signals, but the caps are bulky, need long lead wires, and get in the way of everyday life. Ear-EEG moves the electrodes into the ear canal, so the device can look and feel like an earphone. Our goal was to build one quickly and cheaply with rapid prototyping: 3D-printed dry-contact electrodes, an earpiece fitted to the wearer, and a dedicated acquisition circuit for signal pre-processing.</p>
+      <p>We worked in three phases:</p>
+      <ol class="steps">
+        <li>Calibrate the 3D printer for each material, then design, print and characterise electrodes on ECG before moving them into an earpiece.</li>
+        <li>Develop and test the EEG acquisition circuit.</li>
+        <li>Test and validate the complete platform (electrodes and circuit).</li>
+      </ol>
+
+      <h2>1. 3D-printed dry electrodes</h2>
+      <p>Dry electrodes need a filament that conducts well enough to pick up microvolt-level signals. We compared commercially available conductive filaments and chose <strong>Electrifi</strong>, a copper-doped biodegradable polyester, because it was by far the most conductive option we could source<sup><a href="#ref-4">[4]</a>,<a href="#ref-5">[5]</a></sup>. Earlier work had shown that 3D-printed dry electrodes can record EEG<sup><a href="#ref-1">[1]</a></sup>; our aim was to push the idea into the ear.</p>
+      <table class="data">
+        <thead><tr><th>Filament</th><th>Base</th><th>Doping</th><th class="num">Resistivity (&Omega;&middot;cm)</th></tr></thead>
+        <tbody>
+          <tr><td>Protopasta</td><td>PLA</td><td>Carbon black</td><td class="num">115</td></tr>
+          <tr><td>NinjaTek Eel</td><td>TPU</td><td>Carbon black</td><td class="num">1.5 &times; 10<sup>3</sup></td></tr>
+          <tr><td>Conductive Filaflex</td><td>TPU</td><td>Not stated</td><td class="num">3.9</td></tr>
+          <tr><td>Koltron G1</td><td>PVDF</td><td>Graphene</td><td class="num">2.0</td></tr>
+          <tr class="pick"><td>Electrifi (Multi3D)</td><td>Biodegradable polyester</td><td>Copper</td><td class="num">0.006</td></tr>
+        </tbody>
+      </table>
+      <p>Electrifi is difficult to print, so after calibrating the MakerGear M3 (extrusion, XYZ and bed-levelling tests) we tuned its settings through print-speed, stringing, temperature and flow-rate tests. The working profile was 150&nbsp;&deg;C, 0.1&nbsp;mm layers, 110&nbsp;% flow, a 12&nbsp;mm/s maximum print speed and 1&nbsp;mm retraction. We then printed electrodes in four diameters: 22, 11, 5.5 and 2.75&nbsp;mm.</p>
+      <div class="fig-row fig-block">
+        <figure><a href="../../assets/img/projects/ear-eeg/electrode-printing.jpg" title="Open full size"><img src="../../assets/img/projects/ear-eeg/electrode-printing.jpg" alt="Electrodes being printed on the MakerGear M3"></a><figcaption>Printing Electrifi electrodes on the MakerGear M3.</figcaption></figure>
+        <figure><a href="../../assets/img/projects/ear-eeg/electrode-cad.jpg" title="Open full size"><img src="../../assets/img/projects/ear-eeg/electrode-cad.jpg" alt="CAD drawing of a 22 mm electrode" style="object-fit:contain"></a><figcaption>CAD drawing of the 22&nbsp;mm electrode.</figcaption></figure>
+      </div>
+      <figure><a href="../../assets/img/projects/ear-eeg/electrode-sizes.jpg" title="Open full size"><img src="../../assets/img/projects/ear-eeg/electrode-sizes.jpg" alt="Printed electrodes of 2.75, 5.5, 11 and 22 mm next to a ruler" style="max-width:560px;width:100%"></a><figcaption>Printed electrodes, from left: 2.75, 5.5, 11 and 22&nbsp;mm.</figcaption></figure>
+
+      <h2>2. Benchmarking against commercial wet electrodes</h2>
+      <p>Before putting electrodes in an ear, we checked them on a signal that is easy to record: ECG. Using a BIOPAC amplifier in a Lead&nbsp;II configuration (0.05&ndash;100&nbsp;Hz band-pass, 50/60&nbsp;Hz notch, 500&nbsp;Hz sampling), we recorded each printed electrode alongside a commercial wet electrode and compared the two signals in MATLAB.</p>
+      <table class="data">
+        <thead><tr><th>Electrode diameter</th><th class="num">Correlation with wet electrode</th><th class="num">SNR (dB)</th><th class="num">MSE</th></tr></thead>
+        <tbody>
+          <tr><td>22 mm</td><td class="num">95.9%</td><td class="num">10.65</td><td class="num">0.0021</td></tr>
+          <tr><td>11 mm</td><td class="num">98.9%</td><td class="num">4.56</td><td class="num">0.0074</td></tr>
+          <tr><td>5.5 mm</td><td class="num">97.3%</td><td class="num">2.01</td><td class="num">0.0069</td></tr>
+          <tr class="pick"><td>2.75 mm</td><td class="num">91.8%</td><td class="num">&minus;18.49</td><td class="num">0.0399</td></tr>
+        </tbody>
+      </table>
+      <figure><a href="../../assets/img/projects/ear-eeg/ecg-comparison.png" title="Open full size"><img src="../../assets/img/projects/ear-eeg/ecg-comparison.png" alt="ECG recorded with printed dry electrodes (red) versus wet electrodes (blue) for four diameters"></a><figcaption>ECG from the printed dry electrode (red) against the wet electrode (blue) for each diameter.</figcaption></figure>
+      <p>Shrinking the electrode lowers correlation and attenuates high-frequency content, which is why SNR falls so sharply: much of an ECG&rsquo;s character sits at higher frequencies. EEG lives lower, and there the picture is good. Coherence stayed above 0.9 across the 0&ndash;30&nbsp;Hz band for every size, including 2.75&nbsp;mm, so the smallest electrode, the only size that fits comfortably in an ear canal, still preserves the band that matters.</p>
+      <figure><a href="../../assets/img/projects/ear-eeg/coherence-2-75mm.png" title="Open full size"><img src="../../assets/img/projects/ear-eeg/coherence-2-75mm.png" alt="Coherence between the 2.75 mm printed electrode and the wet electrode across 0 to 250 Hz"></a><figcaption>Coherence between the 2.75&nbsp;mm printed electrode and the wet electrode: close to 1 below about 25&nbsp;Hz, falling off at higher frequencies.</figcaption></figure>
+
+      <h2>3. A custom-fitted earpiece</h2>
+      <p>For the earpiece we needed a flexible material that is comfortable and seals well. We chose <strong>NinjaFlex</strong> (TPU) for its 600&ndash;700&nbsp;% elongation, ahead of FlexiFill, Taulman PCTPE and soft PLA<sup><a href="#ref-6">[6]</a></sup>, and tuned it separately (100&nbsp;% part cooling, 95&nbsp;% flow, 2&nbsp;mm retraction).</p>
+      <p>To fit real ears, we visited <a href="https://wickramarachchiopticians.com/">Wickramarachchi Hearing Institute</a>, where the clinic&rsquo;s staff took subjects&rsquo; ear impressions and helped us produce soft and hard moulds. We digitised each mould into a point cloud, rebuilt it as a CAD model with channels for the electrodes, and 3D-printed the earpiece in NinjaFlex.</p>
+      <figure><a href="../../assets/img/projects/ear-eeg/ear-moulds.jpg" title="Open full size"><img src="../../assets/img/projects/ear-eeg/ear-moulds.jpg" alt="Ear impression moulds setting in cups" style="max-height:340px;width:auto"></a><figcaption>Ear impressions being cast into moulds at Wickramarachchi Hearing Institute.</figcaption></figure>
+      <div class="fig-row fig-block contain">
+        <figure><a href="../../assets/img/projects/ear-eeg/point-cloud.jpg" title="Open full size"><img src="../../assets/img/projects/ear-eeg/point-cloud.jpg" alt="Point cloud of an ear mould"></a><figcaption>Point cloud of an ear mould.</figcaption></figure>
+        <figure><a href="../../assets/img/projects/ear-eeg/earpiece-cad.jpg" title="Open full size"><img src="../../assets/img/projects/ear-eeg/earpiece-cad.jpg" alt="CAD model of the earpiece"></a><figcaption>CAD model of the earpiece.</figcaption></figure>
+      </div>
+      <div class="fig-row fig-block">
+        <figure><a href="../../assets/img/projects/ear-eeg/earpiece-printed.jpg" title="Open full size"><img src="../../assets/img/projects/ear-eeg/earpiece-printed.jpg" alt="3D-printed NinjaFlex earpiece"></a><figcaption>Printed NinjaFlex earpiece.</figcaption></figure>
+        <figure><a href="../../assets/img/projects/ear-eeg/earpiece-assembled.jpg" title="Open full size"><img src="../../assets/img/projects/ear-eeg/earpiece-assembled.jpg" alt="Assembled earpiece with embedded electrodes and lead wires"></a><figcaption>Assembled earpiece with embedded electrodes.</figcaption></figure>
+      </div>
+
+      <h2>4. Does it record EEG? The alpha modulation test</h2>
+      <p>The standard first check for an EEG device is the alpha modulation test: alpha-band activity (around 8&ndash;12&nbsp;Hz) is strong when the eyes are closed and drops when they open. With the earpiece in place, the subject closed their eyes for 20&nbsp;s, opened them for 20&nbsp;s and closed them again, recorded through the BIOPAC amplifier (0.05&ndash;30&nbsp;Hz band-pass, 50/60&nbsp;Hz notch, 1000&nbsp;Hz sampling).</p>
+      <figure><a href="../../assets/img/projects/ear-eeg/alpha-modulation-test.jpg" title="Open full size"><img src="../../assets/img/projects/ear-eeg/alpha-modulation-test.jpg" alt="In-ear EEG recording across eyes closed, eyes open and eyes closed segments"></a><figcaption>In-ear recording across eyes closed, eyes open and eyes closed (segments separated by the dashed lines). The alpha activity visibly attenuates while the eyes are open.</figcaption></figure>
+      <div class="callout"><p>The attenuation during the eyes-open segment confirmed that the 3D-printed earpiece captures EEG from inside the ear.</p></div>
+
+      <h2>5. The acquisition circuit</h2>
+      <p>To move beyond the lab amplifier, I designed a dedicated acquisition board. EEG at the ear is tiny, so the circuit needed low electronic noise, high input impedance, strong common-mode rejection, RFI filtering, and suitable gain and bandwidth. We built it around the <strong>Texas Instruments ADS1299</strong><sup><a href="#ref-3">[3]</a></sup>, an analog front end designed for EEG: eight low-noise programmable-gain amplifiers and simultaneous-sampling 24-bit ADCs behind an SPI interface. The overall design follows established low-cost EEG front ends<sup><a href="#ref-2">[2]</a></sup>.</p>
+      <table class="data">
+        <thead><tr><th>Design parameter</th><th>Target</th></tr></thead>
+        <tbody>
+          <tr><td>Bandwidth</td><td>1&ndash;50 Hz</td></tr>
+          <tr><td>Minimum signal amplitude</td><td>10 &micro;Vpk</td></tr>
+          <tr><td>Input impedance</td><td>&gt; 10 M&Omega;</td></tr>
+          <tr><td>Coupling</td><td>DC</td></tr>
+          <tr><td>CMRR</td><td>&minus;110 dB</td></tr>
+        </tbody>
+      </table>
+      <p>Six active electrodes, plus bias and reference electrodes, pass through buffers and RFI filters into the ADS1299. An ESP32 reads the converter over SPI and streams data to a computer through a CP2102 USB-to-UART bridge behind a USB isolator, which isolates the subject side of the board from the computer. The board runs from a battery with separate 5&nbsp;V and 3.3&nbsp;V rails.</p>
+      <figure><a href="../../assets/img/projects/ear-eeg/architecture.jpg" title="Open full size"><img src="../../assets/img/projects/ear-eeg/architecture.jpg" alt="Block diagram: electrodes, filter, ADS1299, SPI to ESP32, CP2102, USB isolator, power"></a><figcaption>System architecture of the ADS1299-based acquisition board.</figcaption></figure>
+      <div class="fig-row fig-block contain">
+        <figure><a href="../../assets/img/projects/ear-eeg/schematic-ads1299.png" title="Open full size"><img src="../../assets/img/projects/ear-eeg/schematic-ads1299.png" alt="Schematic sheet for the ADS1299 and its peripherals"></a><figcaption>Schematic: ADS1299 and peripherals (Altium Designer).</figcaption></figure>
+        <figure><a href="../../assets/img/projects/ear-eeg/pcb-3d.png" title="Open full size"><img src="../../assets/img/projects/ear-eeg/pcb-3d.png" alt="3D view of the PCB layout"></a><figcaption>3D view of the PCB layout.</figcaption></figure>
+      </div>
+      <div class="fig-row fig-block contain">
+        <figure><a href="../../assets/img/projects/ear-eeg/pcb-assembled.jpg" title="Open full size"><img src="../../assets/img/projects/ear-eeg/pcb-assembled.jpg" alt="Assembled acquisition PCB with ESP32 module"></a><figcaption>The assembled board.</figcaption></figure>
+        <figure><a href="../../assets/img/projects/ear-eeg/test-signal.jpg" title="Open full size"><img src="../../assets/img/projects/ear-eeg/test-signal.jpg" alt="Square-wave test signal from the ADS1299 shown on a serial plotter"></a><figcaption>Bring-up with the ADS1299&rsquo;s internal test signal.</figcaption></figure>
+      </div>
+      <p>We brought the board up using the ADS1299&rsquo;s built-in self-test modes, which inject a known square-wave test signal, and confirmed the signal path from the converter through the ESP32 to the computer.</p>
+
+      <h2>Challenges along the way</h2>
+      <ul>
+        <li><strong>High contact impedance of Electrifi.</strong> Reduced by using silver paste or solder at the connections.</li>
+        <li><strong>Counterfeit ICs.</strong> Avoided by buying only through authorised distributors.</li>
+        <li><strong>Filaments mixing in dual-nozzle prints</strong> because of mismatched temperatures. Solved by printing with a single filament.</li>
+        <li><strong>Large electrodes lifting off the bed.</strong> Fixed by raising the bed temperature without changing the electrodes&rsquo; electrical properties.</li>
+        <li><strong>Stringing and oozing</strong> when printing electrodes. Fixed by tuning retraction length.</li>
+        <li><strong>Unstable printer connection.</strong> Solved by setting up a Wi-Fi (WLAN) link to the printer.</li>
+        <li><strong>Shipping delays and customs clearance.</strong> Managed by planning around delivery timelines and using more reliable couriers.</li>
+      </ul>
+
+      <h2>Next steps</h2>
+      <ul>
+        <li>Quantitative evaluation of the ear-EEG electrodes, including an auditory steady-state response (ASSR) test and a comparison with commercial EEG caps.</li>
+        <li>Mobility testing of the device.</li>
+        <li>Optimising electrode positions in the earpiece.</li>
+        <li>Completing the firmware.</li>
+      </ul>
+
+      <h2>References</h2>
+      <ol class="refs">
+        <li id="ref-1">S. Krachunov and A. J. Casson, &ldquo;3D Printed Dry EEG Electrodes,&rdquo; <em>Sensors</em>, vol. 16, no. 10, p. 1635, 2016. <a href="https://doi.org/10.3390/s16101635">doi:10.3390/s16101635</a></li>
+        <li id="ref-2">L. Zhang, X. Guo, X. Wu and B. Zhou, &ldquo;Low-cost circuit design of EEG signal acquisition for the brain-computer interface system.&rdquo;</li>
+        <li id="ref-3">Texas Instruments, &ldquo;ADS1299-x: Low-noise, 4-, 6-, 8-channel, 24-bit analog-to-digital converter for EEG and biopotential measurements,&rdquo; datasheet. <a href="https://www.ti.com/product/ADS1299">ti.com/product/ADS1299</a></li>
+        <li id="ref-4">&ldquo;The Best Conductive Filaments of 2022,&rdquo; <em>All3DP</em>, 2022. <a href="https://all3dp.com/2/conductive-filament-brands-compared/">all3dp.com</a></li>
+        <li id="ref-5">Multi3D, &ldquo;Electrifi conductive filament.&rdquo; <a href="https://www.multi3dllc.com/product/electrifi/">multi3dllc.com</a></li>
+        <li id="ref-6">S. Renganathan, &ldquo;Flexible 3D Printing Filament &ndash; Which Should You Choose?,&rdquo; <em>All3DP</em>, 2019. <a href="https://all3dp.com/2/flexible-3d-printing-filament-which-should-you-chose/">all3dp.com</a></li>
+      </ol>
+
+      <a class="back" href="../">&larr; Back to all projects</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <ul class="social">
+      <li><a href="mailto:kalanasanhinda@gmail.com" title="Email me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 6.5A1.5 1.5 0 0 1 3.5 5h17A1.5 1.5 0 0 1 22 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 17.5v-11zm2.2.5L12 12.4 19.8 7H4.2zM20 8.9l-8 5.5-8-5.5V17h16V8.9z"/></svg><span class="sr-only">Email me</span></a></li>
+      <li><a href="https://github.com/kalana-jayalath" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr-only">GitHub</span></a></li>
+      <li><a href="https://www.linkedin.com/in/kalana-jayalath/" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21H9z"/></svg><span class="sr-only">LinkedIn</span></a></li>
+    </ul>
+    <p class="copyright">Kalana Jayalath &nbsp;&bull;&nbsp; 2026</p>
+  </footer>
+</body>
+</html>
